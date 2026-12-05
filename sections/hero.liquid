@@ -1,0 +1,12 @@
+<section class="hero-section">
+  {% if section.settings.image != blank %}<div class="hero-image">{{ section.settings.image | image_url: width: 2200 | image_tag: loading: 'eager', widths: '750,1100,1500,1900,2200', class: 'hero-photo', alt: section.settings.heading }}</div>{% endif %}
+  <div class="hero-shade"></div>
+  <div class="hero-content page-width">
+    <p class="eyebrow hero-kicker">{{ section.settings.kicker | escape }}</p>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="hero-copy">{{ section.settings.copy | escape }}</p>
+    <a class="button button-light" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span>↗</span></a>
+  </div>
+  <div class="hero-index">01 / NEW SEASON</div>
+</section>
+{% schema %}{"name":"Dhaagi hero","settings":[{"type":"image_picker","id":"image","label":"Hero image"},{"type":"text","id":"kicker","label":"Eyebrow","default":"THE ACCESSORY EDIT — VOL. 01"},{"type":"text","id":"heading","label":"Heading","default":"A LITTLE EXTRA.\nA LOT MORE YOU."},{"type":"textarea","id":"copy","label":"Description","default":"The finishing touch to every version of you. Find your everyday favourites."},{"type":"text","id":"button_label","label":"Button label","default":"SHOP THE DROP"},{"type":"url","id":"button_link","label":"Button link"}]}{% endschema %}
