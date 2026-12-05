@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="header-inner page-width">
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+    <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">DHAAGI<span>®</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {% for link in linklists[section.settings.menu].links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" aria-label="Search">SEARCH</a>
+      <a href="{{ routes.cart_url }}" aria-label="Shopping bag">BAG ({{ cart.item_count }})</a>
+    </div>
+  </div>
+  <nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    {% for link in linklists[section.settings.menu].links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}
+    <a href="{{ routes.search_url }}">Search</a><a href="{{ routes.cart_url }}">Shopping bag ({{ cart.item_count }})</a>
+  </nav>
+  {% if section.settings.announcement != blank %}<div class="announcement">{{ section.settings.announcement }}</div>{% endif %}
+</header>
+{% schema %}{"name":"Header","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},{"type":"text","id":"announcement","label":"Announcement bar","default":"EVERYDAY PIECES. EXTRAORDINARY ENERGY.  |  FREE SHIPPING ON ORDERS OVER ₹999"}]}{% endschema %}
