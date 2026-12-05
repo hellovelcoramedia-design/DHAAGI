@@ -1,0 +1,5 @@
+[
+ {"name":"theme_info","theme_name":"DHAAGI — The Accessory Edit","theme_author":"DHAAGI","theme_version":"1.0.0","theme_documentation_url":"https://help.shopify.com/en/manual/online-store/themes","theme_support_url":"https://help.shopify.com/"},
+ {"name":"Brand colors","settings":[{"type":"color","id":"color_background","label":"Background","default":"#F5F2EB"},{"type":"color","id":"color_text","label":"Text","default":"#171715"},{"type":"color","id":"color_accent","label":"Accent","default":"#B8A58A"}]},
+ {"name":"Brand voice","settings":[{"type":"text","id":"brand_tagline","label":"Tagline","default":"A little extra. A lot more you."}]}
+]
