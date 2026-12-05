@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="page-width footer-grid">
+    <div><a class="wordmark footer-wordmark" href="{{ routes.root_url }}">DHAAGI<span>®</span></a><p class="footer-note">The little details make the look. Discover everyday accessories with a little more attitude.</p></div>
+    <div><p class="eyebrow">EXPLORE</p>{% for link in linklists[section.settings.menu].links %}<a class="footer-link" href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</div>
+    <div><p class="eyebrow">THE DETAILS</p><a class="footer-link" href="/policies/shipping-policy">Shipping</a><a class="footer-link" href="/policies/refund-policy">Returns</a><a class="footer-link" href="/policies/privacy-policy">Privacy</a><a class="footer-link" href="/pages/contact">Contact</a></div>
+    <div><p class="eyebrow">STAY IN THE LOOP</p><p class="footer-note">New drops, good finds, no noise.</p>{% form 'customer', class: 'newsletter-form' %}<input type="hidden" name="contact[tags]" value="newsletter"><input type="email" name="contact[email]" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button>{% endform %}</div>
+  </div>
+  <div class="page-width footer-bottom"><span>© {{ 'now' | date: '%Y' }} DHAAGI. ALL RIGHTS RESERVED.</span><span>MADE FOR YOUR EVERYDAY.</span></div>
+</footer>
+{% schema %}{"name":"Footer","settings":[{"type":"link_list","id":"menu","label":"Footer menu","default":"footer"}]}{% endschema %}
