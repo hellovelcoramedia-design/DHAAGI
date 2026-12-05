@@ -1,0 +1,14 @@
+<section class="page-width product-layout">
+  <div class="product-gallery">{% for image in product.images %}<div class="product-gallery-image">{{ image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: image.alt | default: product.title }}</div>{% endfor %}</div>
+  <div class="product-detail">
+    <p class="eyebrow">{{ product.vendor | default: 'DHAAGI EDIT' }}</p><h1>{{ product.title }}</h1><p class="product-price">{{ product.selected_or_first_available_variant.price | money }}</p>
+    {% if product.description != blank %}<div class="product-description">{{ product.description }}</div>{% endif %}
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}<label for="VariantSelect">SELECT OPTION</label><select id="VariantSelect" name="id">{% for variant in product.variants %}<option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} (Sold out){% endunless %}</option>{% endfor %}</select>{% else %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{% endunless %}
+      <label for="Quantity">QUANTITY</label><input id="Quantity" type="number" name="quantity" value="1" min="1">
+      <button class="button button-dark" type="submit" name="add" {% unless product.available %}disabled{% endunless %}>{% if product.available %}ADD TO BAG — {{ product.selected_or_first_available_variant.price | money }}{% else %}SOLD OUT{% endif %}</button>
+    {% endform %}
+    <div class="product-promise"><p>✓ Thoughtfully picked, made for everyday</p><p>✓ Secure checkout</p><p>✓ Easy support if you need us</p></div>
+  </div>
+</section>
+{% schema %}{"name":"Main product","settings":[]} {% endschema %}
